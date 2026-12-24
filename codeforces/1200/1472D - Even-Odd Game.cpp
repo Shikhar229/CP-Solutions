@@ -1,53 +1,168 @@
 #include <bits/stdc++.h>
 using namespace std;
+
 #define ll long long
 
-int main(){
-    int t;
-    cin >> t;
-    while(t--){
-        int n;
-        cin >> n;
-        vector<ll>a(n);
-        for(int i = 0;i < n; i++){
-            cin >> a[i];
-        }
-        sort(a.begin(),a.end());
-        ll bob = 0;
-        ll alice = 0;
-
-        bool baari = 0;
-        // alice
-
-        for(int i = n-1;i >= 0; i--){
-            if(baari == 0){
-                if(a[i]%2 == 0){
-                    alice += a[i];
-
-                }
-                baari = 1;
-            }
-            else{
-                if(a[i]%2 == 1){
-                    bob += a[i];
-
-                }
-                
-                baari = 0;
-            }
+const ll mod = 1e9 + 7;
+const ll INF = 1000000000000000000LL;
 
 
-        }
 
-        if(alice == bob){
-            cout << "Tie\n";
-        }
-        else if(alice > bob){
-            cout << "Alice\n";
+// ----Binary exponentiation---
+ll binpow(ll a, ll b) {
+    ll ans = 1;
 
-        }
-        else{
-            cout << "Bob\n";
+    while (b > 0) {
+        if (b & 1)
+            ans = (ans * a) % mod;
+
+        a = (a * a) % mod;
+        b >>= 1;
+    }
+
+    return ans;
+}
+
+// ------Sieve & Primes Computation-----
+const int MAXA =2000005;
+vector<bool>isPrime;
+vector<int>prime;
+
+void sieve() {
+	isPrime.assign(MAXA, true);
+	if(MAXA >= 0) {
+		isPrime[0] = false;
+
+	}
+	if(MAXA >=1 ) {
+		isPrime[1] = false;
+	}
+	for(int i = 2 ; i*i< MAXA ; i++) {
+		if(isPrime[i]) {
+			for(int j  = i*i ; j <MAXA ; j+= i) {
+				isPrime[j] = false;
+			}
+		}
+	}
+
+    for(int i = 0; i< MAXA ; i++){
+        if(isPrime[i]){
+            prime.push_back(i);
         }
     }
+
+}
+
+// -------GCD -------
+int gcd (int a, int b) {
+    if (b == 0)
+        return a;
+    else
+        return gcd (b, a % b);
+}
+
+// --------- ncr ------
+ll ncr(ll n, ll r) {
+    if (r > n - r)
+        r = n - r;
+
+    ll ans = 1;
+
+    for (ll i = 1; i <= r; i++) {
+        ans = ans * (n - i + 1) / i;
+    }
+
+    return ans;
+}
+
+// -------- Prime Check ----
+bool checkPrime(ll n) {
+    if (n < 2) return false;
+    if (n == 2) return true;
+    if (n % 2 == 0) return false;
+
+    for (ll i = 3; i <= n / i; i += 2) {
+        if (n % i == 0)
+            return false;
+    }
+
+    return true;
+}
+
+// Expected Complexity : -
+
+
+
+
+// O(n) or O(nlogn) ->     think of-> sorting
+                                // ->monotonocity(binary search)
+                                // ->priority queue
+// --------------------------/
+
+
+
+// Observation : 
+
+
+// Hypothesis
+
+
+// Conclusion
+
+
+
+
+
+// -----solve-----
+void solve() {
+    int n;
+    cin >> n;
+    vector<int>a(n);
+    for(int i = 0; i<n; i++){
+        cin>>a[i];
+    }
+    sort(a.begin(),a.end());
+    ll alice = 0;
+    ll bob = 0;
+
+    int turn = 0;
+    for(int i = n-1; i>= 0; i--){
+        if(!turn){
+            alice += (a[i]%2 == 0? a[i]:0);
+        }
+        else{
+            bob += (a[i]%2 == 1 ? a[i]:0);
+            
+        }
+        turn = !turn;
+        
+    }
+    if(alice > bob){
+        cout << "Alice\n";
+    }
+    else if(alice < bob){
+        cout << "Bob\n";
+    }
+    else{
+        cout << "Tie\n";
+    }
+    
+
+
+}
+
+// ------Main----
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    cin >> t;
+    while (t--) {
+        solve();
+    }
+
+    // solve();
+
+    return 0;
 }
